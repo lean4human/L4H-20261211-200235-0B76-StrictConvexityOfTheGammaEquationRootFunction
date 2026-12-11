@@ -24,6 +24,30 @@
           "value": "该猜想询问伽马方程所定义的边界函数在其整个定义域上是否严格凸，其中包括原文曲率估计留下的靠近零的正实数输入。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero belongs to the boundary and is excluded from the graph condition and the chord tests. Equal endpoints and endpoint weights are excluded from the strict inequality. The value at one and values arbitrarily close to zero on the positive side lie within the conjectured domain.",
+        "correspondence": {
+          "conclusion": "StrictConvexOn on the open positive half-line expresses that the function at every strict interior chord point lies strictly below the corresponding weighted average of the endpoint values.",
+          "correspondence": "At the function value, the reverse direction of the graph equivalence supplies positivity and the equation. Its forward direction forces every positive solution to equal that value. This identifies the formal function with the paper’s unique positive root at every point used by strict convexity.",
+          "definitions": "The existentially bound real function is constrained by its graph at positive real inputs. For each such input, a real ordinate is positive and solves the stated gamma equation exactly when it equals the function value.",
+          "hypotheses": "The graph condition applies at every positive real input, and positivity of the ordinate is part of the defining relation. Each chord test uses distinct positive real endpoints and two strictly positive weights whose sum is one.",
+          "reviewer": "site-review-pp-U589xwOVUL0n7uMgCGbCzO24J1BwTw9Ox8YCb2lQ",
+          "scope": "The target concerns the full positive real axis in Remark Sixteen, part a. The interval starting at one in Lemma Fifteen is an established subrange. The remaining interval approaching zero is part of the same convexity conjecture.",
+          "source_statement": "Remark Sixteen, part a, on page ten conjectures strict convexity of the positive root function on the whole positive real axis. Lemma Fifteen and Equation Three dot Three on page nine give its pointwise definition."
+        },
+        "dependencies": "Mathlib provides the real gamma function, the open interval above zero and the strict convexity predicate. Lemma Fifteen supplies the source justification for identifying the intended positive branch.",
+        "domains": "Inputs and candidate ordinates are real. The graph condition restricts inputs to positive reals and selects only positive real roots. All chord points remain in the open positive half-line because their endpoints and weights are positive.",
+        "evidence": {
+          "audit_sha256": "95a6769fe8f684bb2f870eb2c8ba2970d9bf3f67ae6893b8abdbc053c2703085",
+          "owner_pull_request": 1,
+          "proposal_sha256": "065b97983bfe917d5ae922a589a3e3d71da0764dc03f1f14c6d8b2e3b9440689"
+        },
+        "nonvacuity": "Lemma Fifteen provides a unique positive root for every positive real input, so the graph conditions have a witness with arbitrary values elsewhere. For instance, one and two have an interior midpoint, so there are genuine chord tests.",
+        "preparer": "site-publication-f5c4228ec0e58347431ac9d0147bdd78847bd1fb",
+        "reviewer": "site-review-pp-U589xwOVUL0n7uMgCGbCzO24J1BwTw9Ox8YCb2lQ",
+        "source_sha256": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094",
+        "target_digest": "69b13ccb31e8a9bdae63a99c70c91da1f88e6e082cefedba735e3c4e0dc67aaf"
+      },
       "source": {
         "authors": [
           "Roberto Garrappa",
@@ -37,7 +61,7 @@
         "revision": "f5c4228ec0e58347431ac9d0147bdd78847bd1fb",
         "sha256": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69b13ccb31e8a9bdae63a99c70c91da1f88e6e082cefedba735e3c4e0dc67aaf"
     }
   }
