@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each real $x>0$, let $h(x)$ be the unique positive real solution $y$ of\n\n$$\n2\\Gamma(x+y)^2=\\Gamma(y)\\Gamma(2x+y).\n$$",
+      "id": "positive-root-graph",
+      "lean_fragment": "  ∃ h : ℝ → ℝ,\n    (∀ x : ℝ, 0 < x → ∀ y : ℝ,\n      (0 < y ∧ 2 * Real.Gamma (x + y) ^ 2 =\n        Real.Gamma y * Real.Gamma (2 * x + y)) ↔ y = h x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Gamma$ is Euler’s gamma function. Lemma Fifteen establishes existence and uniqueness of the positive root at every positive input.",
+      "id": "gamma-and-existence",
+      "lean_fragment": "    (∀ x : ℝ, 0 < x → ∀ y : ℝ,\n      (0 < y ∧ 2 * Real.Gamma (x + y) ^ 2 =\n        Real.Gamma y * Real.Gamma (2 * x + y)) ↔ y = h x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $h$ strictly convex on $(0,\\infty)$? In other words, for all distinct real $u,v>0$ and every real $\\lambda\\in(0,1)$, does the following inequality hold?\n\n$$\nh((1-\\lambda)u+\\lambda v)<(1-\\lambda)h(u)+\\lambda h(v).\n$$",
+      "id": "global-strict-convexity",
+      "lean_fragment": "StrictConvexOn ℝ (Set.Ioi (0 : ℝ)) h",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5c4228ec0e58347431ac9d0147bdd78847bd1fb",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement characterizes the unique positive root at each positive real input and asks for strict convexity of the resulting function on the full open positive real axis.",
+      "credit": "Roberto Garrappa, Stefan Gerhold, Marina Popolizio and Thomas Simon establish the existence and uniqueness of the positive roots in Lemma Fifteen and conjecture strict convexity on the whole positive real axis in Remark Sixteen, part a.",
+      "motivation": "The positive root of the gamma equation gives a boundary for the parameters of the two-parameter Mittag-Leffler function. The authors ask whether the strict convexity proved for inputs at least one holds throughout the positive real axis.",
+      "statement": "For each real $x>0$, let $h(x)$ be the unique positive real solution $y$ of\n\n$$\n2\\Gamma(x+y)^2=\\Gamma(y)\\Gamma(2x+y).\n$$\n\nIs $h$ strictly convex on $(0,\\infty)$? In other words, for all distinct real $u,v>0$ and every real $\\lambda\\in(0,1)$, does the following inequality hold?\n\n$$\nh((1-\\lambda)u+\\lambda v)<(1-\\lambda)h(u)+\\lambda h(v).\n$$",
+      "title": "Strict convexity of the positive root function for a gamma equation"
+    },
+    "zh": {
+      "contribution": "形式命题刻画每个正实数输入对应的唯一正根，并询问所得函数在整个开正半轴上是否严格凸。",
+      "credit": "罗贝托·加拉帕、斯特凡·格霍尔德、玛丽娜·波波利齐奥和托马斯·西蒙在引理十五中证明正根存在且唯一，并在注记十六的第一小项提出整个正半轴上的严格凸性猜想。",
+      "motivation": "伽马方程的正根给出双参数米塔格–莱夫勒函数的一条参数边界。论文证明了输入至少为一时正根函数严格凸，并询问该结论能否推广到整个正半轴。",
+      "statement": "对每个实数 $x>0$，令 $h(x)$ 为下列方程唯一的正实数解 $y$。\n\n$$\n2\\Gamma(x+y)^2=\\Gamma(y)\\Gamma(2x+y).\n$$\n\n问 $h$ 在 $(0,\\infty)$ 上是否严格凸。也就是说，对任意两个不同的正实数 $u,v$ 及任意实数 $\\lambda\\in(0,1)$，下式是否成立？\n\n$$\nh((1-\\lambda)u+\\lambda v)<(1-\\lambda)h(u)+\\lambda h(v).\n$$",
+      "title": "伽马函数方程的正根函数是否严格凸"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200235-0B76-StrictConvexityOfTheGammaEquationRootFunction",
+  "review_scope": {
+    "boundary_cases": "Zero belongs to the boundary and is excluded from the graph condition and the chord tests. Equal endpoints and endpoint weights are excluded from the strict inequality. The value at one and values arbitrarily close to zero on the positive side lie within the conjectured domain.",
+    "correspondence": {
+      "conclusion": "StrictConvexOn on the open positive half-line expresses that the function at every strict interior chord point lies strictly below the corresponding weighted average of the endpoint values.",
+      "correspondence": "At the function value, the reverse direction of the graph equivalence supplies positivity and the equation. Its forward direction forces every positive solution to equal that value. This identifies the formal function with the paper’s unique positive root at every point used by strict convexity.",
+      "definitions": "The existentially bound real function is constrained by its graph at positive real inputs. For each such input, a real ordinate is positive and solves the stated gamma equation exactly when it equals the function value.",
+      "hypotheses": "The graph condition applies at every positive real input, and positivity of the ordinate is part of the defining relation. Each chord test uses distinct positive real endpoints and two strictly positive weights whose sum is one.",
+      "reviewer": "site-review-pp-U589xwOVUL0n7uMgCGbCzO24J1BwTw9Ox8YCb2lQ",
+      "scope": "The target concerns the full positive real axis in Remark Sixteen, part a. The interval starting at one in Lemma Fifteen is an established subrange. The remaining interval approaching zero is part of the same convexity conjecture.",
+      "source_statement": "Remark Sixteen, part a, on page ten conjectures strict convexity of the positive root function on the whole positive real axis. Lemma Fifteen and Equation Three dot Three on page nine give its pointwise definition."
+    },
+    "dependencies": "Mathlib provides the real gamma function, the open interval above zero and the strict convexity predicate. Lemma Fifteen supplies the source justification for identifying the intended positive branch.",
+    "domains": "Inputs and candidate ordinates are real. The graph condition restricts inputs to positive reals and selects only positive real roots. All chord points remain in the open positive half-line because their endpoints and weights are positive.",
+    "nonvacuity": "Lemma Fifteen provides a unique positive root for every positive real input, so the graph conditions have a witness with arbitrary values elsewhere. For instance, one and two have an interior midpoint, so there are genuine chord tests.",
+    "preparer": "site-publication-f5c4228ec0e58347431ac9d0147bdd78847bd1fb",
+    "reviewer": "site-review-pp-U589xwOVUL0n7uMgCGbCzO24J1BwTw9Ox8YCb2lQ",
+    "source_sha256": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094",
+    "target_digest": "69b13ccb31e8a9bdae63a99c70c91da1f88e6e082cefedba735e3c4e0dc67aaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roberto Garrappa",
+      "Stefan Gerhold",
+      "Marina Popolizio",
+      "Thomas Simon"
+    ],
+    "locator": "Section Three, Remark Sixteen, part a, page ten. Lemma Fifteen and Equation Three dot Three on page nine define the function.\n第三节，第十页注记十六的第一小项。第九页引理十五及式三点三定义了该函数。",
+    "path": "README.md",
+    "prior_credit": "Garrappa, Gerhold, Popolizio and Simon define the positive root function in Lemma Fifteen, prove its strict convexity from one onward, and conjecture strict convexity throughout the positive real axis in Remark Sixteen.\nGarrappa、Gerhold、Popolizio 与 Simon 在引理十五中定义了正根函数，证明了它在从一开始的闭半轴上严格凸，并在注记十六中猜想它在整个正半轴上严格凸。",
+    "revision": "f5c4228ec0e58347431ac9d0147bdd78847bd1fb",
+    "sha256": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094"
+  },
+  "source_digest": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094",
+  "sources": {
+    "README.md": {
+      "sha256": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ h : ℝ → ℝ,\n    (∀ x : ℝ, 0 < x → ∀ y : ℝ,\n      (0 < y ∧ 2 * Real.Gamma (x + y) ^ 2 =\n        Real.Gamma y * Real.Gamma (2 * x + y)) ↔ y = h x) ∧\n    StrictConvexOn ℝ (Set.Ioi (0 : ℝ)) h\n",
+    "state": "preparing",
+    "target_digest": "69b13ccb31e8a9bdae63a99c70c91da1f88e6e082cefedba735e3c4e0dc67aaf"
+  },
+  "target_id": "proposition"
+}

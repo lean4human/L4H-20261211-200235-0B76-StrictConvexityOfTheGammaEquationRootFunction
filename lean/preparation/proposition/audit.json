@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a nonpositive input the graph condition imposes no constraint. At a positive input a nonpositive ordinate cannot satisfy the left side or equal the selected positive value.",
+      "clause": "positive-root-graph",
+      "conclusion": "The reverse implication at the chosen function value gives a positive root. The forward implication identifies every positive root with that same value, giving uniqueness.",
+      "definitions": "The equality uses twice the square of gamma at the input plus ordinate and the product of gamma at the ordinate and gamma at twice the input plus the ordinate.",
+      "dependencies": "The Lean constant Real.Gamma denotes Euler’s gamma function and the remaining expression uses real arithmetic. Equation Three dot Three is the source of the equality.",
+      "hypotheses": "Positivity of the input is an antecedent. Positivity of the ordinate is paired with the gamma equality on the left of the equivalence, as required for selecting the positive root.",
+      "nonvacuity": "Lemma Fifteen establishes existence at every positive real input, and the equation at input one has the unique positive root one.",
+      "quantifiers": "One real function is chosen. For every real input strictly above zero and every real candidate ordinate, the graph equivalence must hold.",
+      "scope_and_credit": "The positive-root equation and its uniqueness are due to Garrappa, Gerhold, Popolizio and Simon in Lemma Fifteen. They supply the function for the conjecture in Remark Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph places no condition at input zero. At positive inputs the ordinate zero is excluded by the positivity condition even though the real gamma function is a Lean function on all real numbers.",
+      "clause": "gamma-and-existence",
+      "conclusion": "Substituting the selected value yields both positivity and the equation. Every other qualifying ordinate must equal the selected value by the same equivalence.",
+      "definitions": "The gamma symbol in the assumptions names Euler’s gamma function, represented by Real.Gamma in the target. The function value names the selected solution.",
+      "dependencies": "The paper’s Lemma Fifteen establishes the root property for Equation Three dot Three. Mathlib supplies Real.Gamma for the corresponding real-valued expression.",
+      "hypotheses": "The input is strictly positive and the selected ordinate is strictly positive. At a positive root all three arguments of the gamma function are positive.",
+      "nonvacuity": "The paper proves existence as well as uniqueness of each positive root in Lemma Fifteen, so a total real extension satisfying the graph condition exists.",
+      "quantifiers": "Existence and uniqueness are pointwise for every strictly positive real input, and the equivalence checks all real ordinates at such inputs.",
+      "scope_and_credit": "The assumptions summarize a proved definition and existence result from the four source authors. The separate assertion of strict convexity throughout the domain is their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative inputs are outside the domain. Equal endpoints and weights zero and one would yield equality and are outside the strict comparison.",
+      "clause": "global-strict-convexity",
+      "conclusion": "The value at the weighted input is strictly smaller than the weighted average of the two function values. This gives the direction of inequality in the displayed chord test.",
+      "definitions": "The open ray in StrictConvexOn is convex. Its strict convexity inequality uses positive coefficients summing to one, equivalent to the displayed choice of a weight and its complement.",
+      "dependencies": "The graph portion of the target identifies the same positive-root function at the endpoints and interior points. StrictConvexOn supplies the chord condition over the reals.",
+      "hypotheses": "Both endpoints lie in the open positive half-line and are distinct. Both weights are strictly positive, so the weighted input also lies in that half-line.",
+      "nonvacuity": "The domain contains distinct positive endpoints one and two with a midpoint in the domain, so the strict chord condition has eligible inputs.",
+      "quantifiers": "The test ranges over every pair of distinct positive real endpoints and every real weight strictly between zero and one, with the complementary weight on the first endpoint.",
+      "scope_and_credit": "Remark Sixteen, part a, records the authors’ whole-domain conjecture. Lemma Fifteen gives strict convexity on a tail, and the nearby discussion leaves the small-input interval open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "065b97983bfe917d5ae922a589a3e3d71da0764dc03f1f14c6d8b2e3b9440689",
+  "repository": "lean4human/L4H-20261211-200235-0B76-StrictConvexityOfTheGammaEquationRootFunction",
+  "reviewer_operation": "site-review-pp-U589xwOVUL0n7uMgCGbCzO24J1BwTw9Ox8YCb2lQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions contain the definition of the unique positive root at each positive real input and the full strict chord inequality on the open positive half-line. Lemma Fifteen and Equation Three dot Three supply that definition. Remark Sixteen, part a, supplies the conjectured conclusion. The Lean graph fixes the branch at every chord point and StrictConvexOn binds the full domain, including all small positive inputs. The hypotheses, inequality direction and strict boundary conditions are preserved.",
+  "source_digest": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094",
+  "target_id": "proposition"
+}
