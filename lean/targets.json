@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200235-0B76-StrictConvexityOfTheGammaEquationRootFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each real $x>0$, let $h(x)$ be the unique positive real solution $y$ of\n\n$$\n2\\Gamma(x+y)^2=\\Gamma(y)\\Gamma(2x+y).\n$$\n\nIs $h$ strictly convex on $(0,\\infty)$? In other words, for all distinct real $u,v>0$ and every real $\\lambda\\in(0,1)$, does the following inequality hold?\n\n$$\nh((1-\\lambda)u+\\lambda v)<(1-\\lambda)h(u)+\\lambda h(v).\n$$",
+          "title": "Strict convexity of the positive root function for a gamma equation",
+          "value": "The conjecture asks whether the boundary defined by the gamma equation has strict convexity throughout its domain, including the small positive inputs left open by the authors’ curvature estimate."
+        },
+        "zh": {
+          "statement": "对每个实数 $x>0$，令 $h(x)$ 为下列方程唯一的正实数解 $y$。\n\n$$\n2\\Gamma(x+y)^2=\\Gamma(y)\\Gamma(2x+y).\n$$\n\n问 $h$ 在 $(0,\\infty)$ 上是否严格凸。也就是说，对任意两个不同的正实数 $u,v$ 及任意实数 $\\lambda\\in(0,1)$，下式是否成立？\n\n$$\nh((1-\\lambda)u+\\lambda v)<(1-\\lambda)h(u)+\\lambda h(v).\n$$",
+          "title": "伽马函数方程的正根函数是否严格凸",
+          "value": "该猜想询问伽马方程所定义的边界函数在其整个定义域上是否严格凸，其中包括原文曲率估计留下的靠近零的正实数输入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roberto Garrappa",
+          "Stefan Gerhold",
+          "Marina Popolizio",
+          "Thomas Simon"
+        ],
+        "locator": "Section Three, Remark Sixteen, part a, page ten. Lemma Fifteen and Equation Three dot Three on page nine define the function.\n第三节，第十页注记十六的第一小项。第九页引理十五及式三点三定义了该函数。",
+        "path": "README.md",
+        "prior_credit": "Garrappa, Gerhold, Popolizio and Simon define the positive root function in Lemma Fifteen, prove its strict convexity from one onward, and conjecture strict convexity throughout the positive real axis in Remark Sixteen.\nGarrappa、Gerhold、Popolizio 与 Simon 在引理十五中定义了正根函数，证明了它在从一开始的闭半轴上严格凸，并在注记十六中猜想它在整个正半轴上严格凸。",
+        "revision": "f5c4228ec0e58347431ac9d0147bdd78847bd1fb",
+        "sha256": "ee49475739a257ea59c1786104fe2e09aebcbaf6e9c58ef0c8bb478100717094"
+      },
+      "state": "preparing",
+      "target_digest": "69b13ccb31e8a9bdae63a99c70c91da1f88e6e082cefedba735e3c4e0dc67aaf"
+    }
+  }
 }
